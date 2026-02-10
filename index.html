@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Dashboard de Anúncios</title>
+  </head>
+  <body class="bg-gray-300 text-gray-800 font-sans p-4 md:p-8">
+      
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-800 mb-8">Performance de Anúncios</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500">
+                <p class="text-sm text-gray-500 uppercase font-bold">Total de Cliques</p>
+                <h2 id="total-cliques" class="text-3xl font-black text-gray-800">0</h2>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-green-500">
+                <p class="text-sm text-gray-500 uppercase font-bold">Investimento</p>
+                <h2 id="total-investido" class="text-3xl font-black text-gray-800">R$ 0,00</h2>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-purple-500">
+                <p class="text-sm text-gray-500 uppercase font-bold">CTR Médio</p>
+                <h2 id="ctr-medio" class="text-3xl font-black text-gray-800">0%</h2>
+            </div>
+        </div>
+
+    <div class="flex gap-2 mb-4">
+       <button onclick="filtrar('Todas')" class="bg-gray-200 px-4 py-2 rounded-lg text-sm font-bold hover:bg-gray-300">Todas</button>
+       <button onclick="filtrar('Ativa')" class="bg-green-200 text-green-800 px-4 py-2 rounded-lg text-sm font-bold hover:bg-green-300">Ativas</button>
+       <button onclick="filtrar('Pausada')" class="bg-yellow-200 text-yellow-800 px-4 py-2 rounded-lg text-sm font-bold hover:bg-yellow-300">Pausadas</button>
+    </div>
+
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-50 border-b">
+                    <tr>
+                        <th class="p-4 font-bold text-gray-600">Campanha</th>
+                        <th class="p-4 font-bold text-gray-600">Cliques</th>
+                        <th class="p-4 font-bold text-gray-600">Investimento</th>
+                        <th class="p-4 font-bold text-gray-600">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-corpo">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+    
+  </body>
+  <script src="script.js"></script>
+</html>
